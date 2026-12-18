@@ -1,18 +1,33 @@
-# OCR OKUMA – Masaüstü uygulama projesi
+# OCR OKUMA – Web ve masaüstü uygulaması
 
-Bu proje, sağlanan HTML uygulamasını Electron masaüstü penceresinde çalıştırır.
-Mevcut OCR ve PDF işlevleri korunmuştur.
+OCR OKUMA, tarayıcıda kurulum gerektirmeden çalışan bir OCR ve PDF araçları uygulamasıdır. Electron masaüstü sürümü de aynı arayüzü kullanır.
 
-## Online çalışma
+## Web sürümü
 
-HTML, Tesseract.js, PDF.js, pdf-lib, fontkit ve JSZip kütüphanelerini CDN üzerinden
-yükler. PDF.js worker ve Noto Sans yazı tipi de internetten alınır. OCR dil verileri
-Tesseract.js tarafından ihtiyaç duyuldukça indirilebilir. Dolayısıyla internet
-bağlantısı gerekir.
+Uygulama statik HTML olarak hazırlanmıştır; sunucuya dosya yüklemez. PDF ve görsel dosyaları tarayıcıda işlenir. OCR motoru, PDF.js ve dil modelleri ilk kullanımda internet üzerinden yüklenir; bu nedenle internet bağlantısı gerekir.
 
-## Mac üzerinde geliştirme ve Mac uygulaması oluşturma
+### GitHub Pages ile yayınlama
 
-Mac'te Node.js LTS kurduktan sonra proje klasöründe:
+1. GitHub deposunda **Settings → Pages** bölümünü açın.
+2. **Build and deployment → Source** alanında **Deploy from a branch** seçin.
+3. Branch olarak **main**, klasör olarak **/(root)** seçip **Save** düğmesine basın.
+4. Yayınlama tamamlandığında adres şu biçimde olur: https://mehmetomeroglu4-ai.github.io/ocr-ve-pdf-okuma1/
+
+Web uygulamasını açmak için güncel Chrome, Firefox veya Safari kullanın. Eski tarayıcılarda WebAssembly ve PDF özellikleri sınırlı olabilir.
+
+## Web sürümündeki işlevler
+
+- Görsel ve PDF dosyalarından OCR ile metin çıkarma
+- Türkçe + İngilizce ve diğer desteklenen diller
+- Aranabilir PDF oluşturma
+- Metin kopyalama ve TXT / DOC olarak indirme
+- PDF sayfalarını ayırma, silme ve döndürme
+- Filigran ve sayfa numarası ekleme
+- PDF birleştirme ve sayfaları PNG olarak ZIP indirme
+
+## Masaüstü uygulaması oluşturma
+
+Mac'te Node.js kurduktan sonra:
 
 ```bash
 npm install
@@ -20,36 +35,28 @@ npm start
 npm run build:mac
 ```
 
-macOS paketleri `dist` klasörüne yazılır. DMG/ZIP içindeki uygulama imzalanmamışsa
-macOS güvenlik uyarısı verebilir. Geniş dağıtım için Apple Developer ID imzalama
-ve notarizasyon gerekir.
+Intel Mac paketi:
 
-## Windows Portable EXE oluşturma
+```bash
+npm run build:mac
+```
 
-Windows bilgisayarda proje klasöründe:
+Windows portable EXE:
 
 ```bash
 npm install
 npm run build:win
 ```
 
-Portable EXE `dist` klasörüne yazılır. Kullanıcının ayrıca Node.js kurması gerekmez.
+## Gizlilik ve çalışma şekli
 
-## Mac kullanırken hem Windows hem Mac sürümünü üretme
+Web sürümünde seçilen dosyalar uygulamanın kendi sunucusuna gönderilmez; işlemler tarayıcı içinde yapılır. OCR kütüphanesi ve dil verileri gibi teknik bileşenler CDN üzerinden indirilebilir. Hassas belgeler için ağ trafiğini ve tarayıcı davranışını ayrıca değerlendirin.
 
-Projede `.github/workflows/build.yml` hazırdır. Projeyi bir GitHub deposuna yükleyin.
-GitHub deposunda Actions sekmesinden **OCR OKUMA - Windows ve macOS paketleri**
-iş akışını `Run workflow` ile başlatın. GitHub, Windows ve macOS derlemelerini
-kendi uygun makinelerinde ayrı ayrı yapar. İşlem bitince Actions çalışmasının
-Artifacts bölümünden `OCR-OKUMA-windows-portable` ve `OCR-OKUMA-macos-app`
-dosyalarını indirebilirsiniz.
+## Teknik notlar
 
-Alternatif olarak `v1.0.0` gibi bir etiket gönderildiğinde de iş akışı otomatik
-çalışır.
-
-## Önemli paketleme notları
-
-- Windows EXE ve macOS APP aynı kaynak koddan, ayrı işletim sistemi ortamlarında üretilir.
-- Bu ZIP kaynak proje/derleme ayarlarıdır; hazır EXE veya imzalı APP değildir.
-- İnternet üzerinden yüklenen CDN kaynakları ve OCR dil verileri ilk kullanımda
-  internet bağlantısı gerektirir.
+- Web sürümü: HTML, CSS ve JavaScript
+- OCR: Tesseract.js
+- PDF görüntüleme: PDF.js
+- PDF düzenleme: pdf-lib
+- Arşiv: JSZip
+- Web sürümü kurulum gerektirmez; internet bağlantısı gerektirir.
