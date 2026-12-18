@@ -1,0 +1,40 @@
+name: OCR OKUMA - Intel Mac DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "main.js"
+      - "app/**"
+      - ".github/workflows/build-mac-intel.yml"
+
+jobs:
+  build-intel-mac:
+    runs-on: macos-15-intel
+    steps:
+      - name: Kaynak kodu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm install
+
+      - name: Intel Mac DMG ve ZIP üret
+        run: npm run build:mac
+
+      - name: Kurulum dosyalarını yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: OCR-OKUMA-iMac-Intel
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 30
